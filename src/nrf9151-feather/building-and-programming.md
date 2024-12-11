@@ -1,5 +1,7 @@
 # Building & Programming
 
+**Note:** This is if you want to use Circuit Dojo's Zephyr Tools extension.
+
 ## Building
 
 In VSCode you can build a project with the
@@ -47,7 +49,15 @@ Make sure that `pyocd` is installed first. See how to install in the next sectio
 
 ### `pyocd`
 
-`pyocd` is recommended as it's well tested with the nRF9161 Feather. To install run:
+`pyocd` is recommended as it's well tested with the nRF9161 Feather. 
+
+**On Mac**: before installing you'll need to install `libusb` using `brew`:
+
+```
+brew install libusb
+```
+
+To install run:
 
 ```
 python3 -m pip install -U pyocd

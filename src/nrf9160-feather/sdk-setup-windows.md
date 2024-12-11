@@ -15,7 +15,7 @@ This page is all about getting your Windows machine compiling code for the nRF91
 
 If you didn't already, install Visual Studio code. You can [download it here](https://code.visualstudio.com/docs/?dv=win64user)
 
-![Marketplace](air-quality-wing/img/extension/marketplace.png)
+![Marketplace](/air-quality-wing/img/extension/marketplace.png)
 
 Once Visual Studio code is installed, [download the extension here. 👈](https://marketplace.visualstudio.com/items?itemName=circuitdojo.zephyr-tools&ssr=false#overview)
 
@@ -30,7 +30,7 @@ Then, install `git` and `python` if you don't have them already:
 
 Then open the command window (COMMAND+SHIFT+P on Mac or CTRL+SHIFT+P on other systems) and type `Zephyr Tools: Setup`
 
-![Setup](air-quality-wing/img/extension/setup.png)
+![Setup](/air-quality-wing/img/extension/setup.png)
 
 **Note:** you may get an error that states "certificate has expired”. This is due to the certificates in VSCode being out of date. The easiest way to fix this is by updating your settings by setting `http.systemCertificates` to `false`.
 
@@ -44,24 +44,24 @@ If you search for "system certificates" in your VSCode settings it should come r
 
 Then initialize this repo using the `Zephyr Tools: Init Repo` command:
 
-![Init repo](air-quality-wing/img/extension/init-repo.png)
+![Init repo](/air-quality-wing/img/extension/init-repo.png)
 
 Make sure you use `https://github.com/circuitdojo/nrf9160-feather-examples-and-drivers.git` as the URL. It's best to select an **empty folder** to initialize the project to.
 
 If prompted for a branch, press 'Enter' to use the default.
 
-![Default branch](air-quality-wing/img/extension/windows-default-branch.png)
+![Default branch](/air-quality-wing/img/extension/windows-default-branch.png)
 
 ### Then build the sample!
 
-![Build](air-quality-wing/img/extension/build.png)
+![Build](/air-quality-wing/img/extension/build.png)
 
 You'll be prompted for a **project** and **board**. Make sure the board matches the supported boards. Current supported board targets include:
 
 Here's what it will look like:
 
-![Choosing board](air-quality-wing/img/extension/choosing-board.png)
-![Choosing app](air-quality-wing/img/extension/choosing-app.png)
+![Choosing board](/air-quality-wing/img/extension/choosing-board.png)
+![Choosing app](/air-quality-wing/img/extension/choosing-app.png)
 
 Once the build completes you should get a **Build complete!** popup along with some success messages in the the terminal.
 
@@ -71,15 +71,15 @@ Once the build completes you should get a **Build complete!** popup along with s
 
 1. Configuring is simple as running the **Zephyr Tools: Setup Newtmgr** command
 
-   ![Setup newtmgr](air-quality-wing/img/extension/setup-newtmgr.png)
+   ![Setup newtmgr](/air-quality-wing/img/extension/setup-newtmgr.png)
 
    Select your serial port:
 
-   ![Select serial port](air-quality-wing/img/extension/select-serialport.png)
+   ![Select serial port](/air-quality-wing/img/extension/select-serialport.png)
 
    Then select the BAUD. (**Important!** The nRF19160 Feather _only_ supports `1000000`) Once complete you're ready to run the **Zephyr Tools: Load via Bootloader** command.
 
-   ![Select baud](air-quality-wing/img/extension/select-baud.png)
+   ![Select baud](/air-quality-wing/img/extension/select-baud.png)
 
 ### Debugging `newtmgr`
 

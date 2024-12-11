@@ -53,3 +53,5 @@ enable = false
 "/nrf9160-troubleshooting.html" = "/nrf9160-feather/troubleshooting.html"
 "/nrf9160-verizon.html" = "/nrf9160-feather/verizon.html"
 "/nrf9160-working-in-rust.html" = "/nrf9160-feather/working-in-rust.html"
+"/nrf91x1-feather/overview.html" = "/nrf9151-feather/overview.html"
+"/nrf91x1-feather/building-and-programming.html" = "/nrf9151-feather/building-and-programming.html"

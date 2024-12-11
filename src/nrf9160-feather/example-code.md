@@ -44,7 +44,7 @@ More examples coming soon!
 
 Using the command window run **Zephyr Tools: Build**
 
-![Build](air-quality-wing/img/extension/build.png)
+![Build](/air-quality-wing/img/extension/build.png)
 
 Then place the device into bootloader mode:
 
@@ -54,11 +54,11 @@ Then place the device into bootloader mode:
 
 Then, load using the **Zephyr Tools: Load via Bootloader** task.
 
-![Option for loading](air-quality-wing/img/extension/load-via-newtmgr.png)
+![Option for loading](/air-quality-wing/img/extension/load-via-newtmgr.png)
 
 Pay attention to the progress in the bottom console.
 
-![Option for loading](air-quality-wing/img/extension/load-via-newtmgr-progress.png)
+![Option for loading](/air-quality-wing/img/extension/load-via-newtmgr-progress.png)
 
 Once complete, the extension will reset your device and should start executing!
 

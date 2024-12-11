@@ -2,6 +2,18 @@
 
 ## Hardware
 
+### v8 (Nov 2024)
+
+- Added USB test points
+
+### v7 (Oct 2024)
+
+- Removed matching circuitry for LTE antenna
+
+### v6NS (Aug 2024)
+
+- Removed silkscreen to improve AOI results
+
 ### v6 - (May 2024)
 
 - Addressed issue with current draw when VBAT > 3.6V

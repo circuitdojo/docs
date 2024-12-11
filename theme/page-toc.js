@@ -23,12 +23,28 @@ const autoCreatePagetoc = () => {
   const content = Object.assign(document.createElement("div"), {
     className: "content-wrap",
   });
-  content.append(...main.childNodes);
-  main.prepend(content);
-  main.insertAdjacentHTML(
-    "afterbegin",
-    '<div class="sidetoc"><nav class="pagetoc"></nav></div>',
-  );
+
+    // Check if there are any heading elements in the main content
+    const hasHeadings = Array.from(main.querySelectorAll("h1, h2, h3, h4, h5, h6")).length > 0;
+  
+    if (hasHeadings) {
+      console.log("has headings");
+      // Only proceed if there are headings
+      content.append(...main.childNodes);
+      main.prepend(content);
+      main.insertAdjacentHTML(
+        "afterbegin",
+        '<div class="sidetoc"><nav class="pagetoc"></nav></div>',
+      );
+    } else {
+      console.log("no contents");
+        // If there are no headings, remove the TOC if it exists
+        const sidetoc = main.querySelector(".sidetoc");
+        if (sidetoc) {
+          sidetoc.remove();
+        }
+    }
+
   return document.querySelector(".pagetoc");
 };
 const updateFunction = () => {

@@ -6,10 +6,15 @@ This is the product documentation for the nRF9161 and nRF9151 Feather.
 
 - [Boards](./boards.md)
 
-# nRF91x1 Feather
+# nRF91xx Feather Recovery Fixture
 
-- [Overview](./nrf91x1-feather/overview.md)
-- [Programming](./nrf91x1-feather/building-and-programming.md)
+- [Overview](./nrf91xx-feather-recovery-fixture/overview.md)
+
+# nRF9151 Feather
+
+- [Overview](./nrf9151-feather/overview.md)
+- [Using nRF Connect for VSCode](./nrf9151-feather/using-vscode.md)
+- [Using Circuit Dojo Zephyr Tools](./nrf9151-feather/building-and-programming.md)
 
 # nRF9160 Feather
 

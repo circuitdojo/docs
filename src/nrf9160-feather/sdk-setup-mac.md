@@ -14,7 +14,7 @@ This page is all about getting your Mac compiling code for the nRF9160 Feather. 
 
 If you didn't already, install Visual Studio code. You can [download it here.](https://code.visualstudio.com/docs/?dv=osx)
 
-![Marketplace](air-quality-wing/img/extension/marketplace.png)
+![Marketplace](/air-quality-wing/img/extension/marketplace.png)
 
 Fortunately, it's a bit easier to get started with the VSCode extension. The VSCode is required along with a Python 3 and Git on your system before continuing. Arm64 Macs will require the additional install of `ninja`.
 
@@ -30,26 +30,26 @@ The easiest way to install `git`, `python3` and `ninja` (only required for Arm64
 
 Then open the command window (COMMAND+SHIFT+P on Mac or CTRL+SHIFT+P on other systems) and type `Zephyr Tools: Setup`
 
-![Setup](air-quality-wing/img/extension/setup.png)
+![Setup](/air-quality-wing/img/extension/setup.png)
 
 ### Init the repo
 
 Then initialize this repo using the `Zephyr Tools: Init Repo` command:
 
-![Init repo](air-quality-wing/img/extension/init-repo.png)
+![Init repo](/air-quality-wing/img/extension/init-repo.png)
 
 Make sure you use `https://github.com/circuitdojo/nrf9160-feather-examples-and-drivers.git` as the URL. It's best to select an **empty folder** to initialize the project to.
 
 ### Then build the sample!
 
-![Build](air-quality-wing/img/extension/build.png)
+![Build](/air-quality-wing/img/extension/build.png)
 
 You'll be prompted for a **project** and **board**. Make sure the board matches the supported boards. Current supported board targets include:
 
 Here's what it will look like:
 
-![Choosing board](air-quality-wing/img/extension/choosing-board.png)
-![Choosing app](air-quality-wing/img/extension/choosing-app.png)
+![Choosing board]/(air-quality-wing/img/extension/choosing-board.png)
+![Choosing app](/air-quality-wing/img/extension/choosing-app.png)
 
 Once the build completes you should get a **Build complete!** popup along with some success messages in the the terminal.
 
@@ -61,15 +61,15 @@ Once the build completes you should get a **Build complete!** popup along with s
 
 2. Configuring is simple as running the **Zephyr Tools: Setup Newtmgr** command
 
-   ![Setup newtmgr](air-quality-wing/img/extension/setup-newtmgr.png)
+   ![Setup newtmgr](/air-quality-wing/img/extension/setup-newtmgr.png)
 
    Select your serial port:
 
-   ![Select serial port](air-quality-wing/img/extension/select-serialport.png)
+   ![Select serial port](/air-quality-wing/img/extension/select-serialport.png)
 
    Then select the BAUD. (**Important!** The nRF19160 Feather _only_ supports `1000000`) Once complete you're ready to run the **Zephyr Tools: Load via Bootloader** command.
 
-   ![Select baud](air-quality-wing/img/extension/select-baud.png)
+   ![Select baud](/air-quality-wing/img/extension/select-baud.png)
 
 ## Testing it
 
