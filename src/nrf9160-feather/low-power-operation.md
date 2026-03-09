@@ -88,3 +88,37 @@ k_cpu_idle();
 ```
 
 Examples like the Asset Tracker will manage this state for you.
+
+## PSM (Power Saving Mode)
+
+PSM allows the modem to sleep for extended periods between data transmissions, dramatically reducing current draw. To request PSM, use the `lte_lc` API:
+
+```c
+#include <modem/lte_lc.h>
+
+// Request PSM with a 30-minute periodic TAU timer and 10-second active time
+lte_lc_psm_req(true);
+```
+
+Or configure it statically in `prj.conf`:
+
+```ini
+CONFIG_LTE_LINK_CONTROL=y
+CONFIG_LTE_PSM_REQ=y
+CONFIG_LTE_PSM_REQ_RPTAU="00000110"  # 30 minutes
+CONFIG_LTE_PSM_REQ_RAT="00000101"    # 10 seconds active time
+```
+
+> **Important:** PSM is not guaranteed — it depends on your carrier supporting it. On some LTE-M networks, PSM may not be available at all, leaving the modem active at full power. If you need guaranteed low power, design your application to power the modem on only when needed using `lte_lc_offline()` and `lte_lc_normal()`.
+
+## eDRX (Extended Discontinuous Reception)
+
+eDRX is a lighter-weight alternative to PSM that keeps the modem reachable but reduces how often it listens for pages:
+
+```ini
+CONFIG_LTE_EDRX_REQ=y
+CONFIG_LTE_EDRX_REQ_VALUE_LTE_M="0101"   # ~81 seconds
+CONFIG_LTE_EDRX_REQ_VALUE_NBIOT="0101"
+```
+
+eDRX has wider carrier support than PSM and is a good first option when PSM is unavailable.

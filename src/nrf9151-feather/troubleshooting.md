@@ -35,6 +35,24 @@ If you need runtime power management (e.g. for sleep modes), add this to your `p
 CONFIG_PM_DEVICE=y
 ```
 
+### Reading the NPM1300 reset cause
+
+If your board is rebooting unexpectedly, you can read the NPM1300 PMIC's `RSTCAUSE` register to find out why. The register is at address `0x15` in the NPM1300's error log:
+
+| Bit | Name          | Cause                                          |
+|-----|---------------|------------------------------------------------|
+| 0   | SHIPHOLD      | Exited ship mode via the SHPHLD pin            |
+| 1   | WATCHDOG      | Watchdog timer expired                         |
+| 2   | SHPHLDWARN    | SHPHLD warning (button held)                   |
+| 3   | VBUSDROPPED   | VBUS voltage dropped unexpectedly              |
+| 4   | LOADSW        | Load switch caused a reset                     |
+| 5   | POF           | Power-on-fail (supply voltage too low)         |
+| 6   | THERMWARN     | Thermal warning threshold exceeded             |
+| 7   | THERMSHUTDOWN | Thermal shutdown (overtemperature protection)  |
+| 8   | RESETPIN      | RESET pin asserted                             |
+
+You can read this register via I2C using Zephyr's `i2c_reg_read_byte()` API targeting the NPM1300 device address.
+
 ## Filesystem
 
 ### LittleFS hangs with multiple open files
@@ -96,9 +114,18 @@ If your server requires a cipher not in this list, consider placing a TLS-termin
 
 ## Build Issues
 
+### I2C stops working after upgrading to SDK 2.6.0 or later
+
+SDK 2.6.0 enabled TF-M (Trusted Firmware-M) logging by default over UART1, which conflicts with I2C1. Add these to your `prj.conf` to fix it:
+
+```ini
+CONFIG_TFM_SECURE_UART=n
+CONFIG_TFM_LOG_LEVEL_SILENCE=y
+```
+
 ### Silencing TF-M log output
 
-If TF-M (Trusted Firmware-M) log output is cluttering your serial console, silence it with:
+If TF-M log output is cluttering your serial console without causing a conflict, you can silence it alone with:
 
 ```ini
 CONFIG_TFM_LOG_LEVEL_SILENCE=y

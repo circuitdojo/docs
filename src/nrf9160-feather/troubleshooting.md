@@ -82,6 +82,15 @@ There are a few reasons for this incuding:
   Alternatively you can also downgrade SDK version but this is not supported.
 - For V1 bootloaders, `newtmgr` will not program images above 196kB. The solution here is to upgrade to the latest bootloader.
 
+### I2C stops working after upgrading to SDK 2.6.0 or later
+
+SDK 2.6.0 enabled TF-M (Trusted Firmware-M) logging by default over UART1, which conflicts with I2C1 on the nRF9160 Feather. Add these to your `prj.conf` to fix it:
+
+```ini
+CONFIG_TFM_SECURE_UART=n
+CONFIG_TFM_LOG_LEVEL_SILENCE=y
+```
+
 ## Cellular Connectivity
 
 ### First connection takes a long time

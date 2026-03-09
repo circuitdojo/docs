@@ -32,13 +32,41 @@ everything up). They include:
 - external_flash - external flash demo
 - external_rtc - using onboard RTC demo
 - gps - basic gps demo (📶 requires SIM if you want to connect to LTE/NB IoT to
-  retreive SUPL data)
-- sms - basic SMS demo (📶 requires SIM to send SMS)
+  retrieve SUPL data). See [SUPL assistance](#supl-gps-assistance) below for faster fixes.
+- sms - basic SMS demo (📶 requires SIM to send SMS). See [Sending SMS](#sending-sms) below for AT command reference.
 
 Most of these examples are based from the nRF Connect SDK (either directly from
 Nordic or Zephyr)
 
-More examples coming soon!
+## SUPL GPS Assistance
+
+SUPL (Secure User-Plane Location) dramatically speeds up GPS time-to-first-fix by downloading almanac and ephemeris data over LTE instead of receiving it from satellites directly. To enable it in the `gps` sample:
+
+```ini
+CONFIG_GNSS_SAMPLE_ASSISTANCE_SUPL=y
+CONFIG_GNSS_SAMPLE_SUPL_HOSTNAME="supl.google.com"
+```
+
+You'll also need to configure the antenna correctly for the nRF9151 Feather's AUX antenna pin:
+
+```ini
+CONFIG_MODEM_ANTENNA=y
+CONFIG_MODEM_ANTENNA_AT_COEX0="AT%XCOEX0=1,1,1565,1586"
+```
+
+> **Note:** The SUPL client library requires a separate license agreement and download from Nordic's website. Search for "SUPL client library" on the [nRF9160 downloads page](https://www.nordicsemi.com/Products/nRF9160/Download).
+
+## Sending SMS
+
+The `sms` sample uses AT commands to send messages. To send an SMS in text mode manually using the `at_client` sample:
+
+```
+AT+CMGF=1                          # Set text mode
+AT+CMGS="+1XXXXXXXXXX"             # Recipient number (international format)
+> Your message here<Ctrl+Z>        # Type message, send with Ctrl+Z (0x1A)
+```
+
+The modem responds with `+CMGS: <mr>` and `OK` on success, where `<mr>` is the message reference number.
 
 ## Building and loading using VSCode
 
