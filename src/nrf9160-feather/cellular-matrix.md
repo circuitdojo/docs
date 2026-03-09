@@ -15,7 +15,7 @@ CONFIG_PDN_DEFAULT_APN="myapn"
 CONFIG_PDN_DEFAULT_FAM_IPV4V6=y
 ```
 
-(The above example is from [Nordic's Devzone.](https://devzone.nordicsemi.com/f/nordic-q-a/82891/pdp-usage))
+These Kconfig options set the default PDP context that the modem uses when attaching to the network. The `CONFIG_PDN_DEFAULT_APN` value should match your carrier's APN (see the tables below).
 
 There are also other configuration options like setting the authentication method, user name and password:
 

@@ -96,5 +96,4 @@ example, it should display a map when you begin to publish GPS data.
 There are some things that can go wrong here. They're usually related to your
 nRF Cloud certs.
 
-Reloading the certs can be done using the
-[tutorial here.](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fug_nrf91_dk_gsg%2FUG%2Fnrf91_DK_gsg%2Fupdating_certificates.html)
+Reloading the certs can be done using the `AT%CMNG` command — see the [HTTPS/TLS certificate errors](troubleshooting.md#httpstls-certificate-errors) section of the troubleshooting guide for step-by-step instructions.

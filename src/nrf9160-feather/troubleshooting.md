@@ -28,9 +28,9 @@ If you're trying to build an example and you're getting an error building your c
 rm -rf ~/Library/Caches/zephyr
 ```
 
-More info here: [https://devzone.nordicsemi.com/f/nordic-q-a/55475/the-toolchain-is-unable-to-build-a-dummy-c-file](https://devzone.nordicsemi.com/f/nordic-q-a/55475/the-toolchain-is-unable-to-build-a-dummy-c-file)
+This error typically occurs when the Zephyr CMake cache has become stale or corrupted. Deleting the cache forces the build system to re-detect your toolchain on the next build.
 
-Also a post on the forum: [https://community.circuitdojo.com/d/51-error-whilst-compiling-blinky/3](https://community.circuitdojo.com/d/51-error-whilst-compiling-blinky/3)
+Also see this [community thread](https://community.circuitdojo.com/d/51-error-whilst-compiling-blinky/3) for additional context.
 
 ### Debugging a Hard Fault
 
@@ -81,3 +81,60 @@ There are a few reasons for this incuding:
   ```
   Alternatively you can also downgrade SDK version but this is not supported.
 - For V1 bootloaders, `newtmgr` will not program images above 196kB. The solution here is to upgrade to the latest bootloader.
+
+## Cellular Connectivity
+
+### First connection takes a long time
+
+If you have a freshly provisioned SIM, the first connection can take several minutes while the carrier provisions and propagates your device. This is normal. Subsequent connections will be faster.
+
+### Connection refused (`-111`) when connecting to an external server
+
+If you're getting `Unable to connect. Err: -111 - Connection refused` when using sockets:
+
+1. **Verify the PDP context is configured correctly** for your carrier. See the [Cellular Provider Matrix](cellular-matrix.md) for the correct APN settings.
+2. **Check that your server is reachable** from the cellular network. Some servers may block connections from cellular IP ranges.
+3. **For TLS/HTTPS connections**, make sure you've loaded the correct root CA certificate into the modem's secure key store (see below).
+
+### HTTPS/TLS certificate errors
+
+The nRF9160 modem has its own TLS stack and secure key store. To connect to an HTTPS server, you must provision the server's root CA certificate into the modem.
+
+#### Loading certificates via AT commands
+
+1. Put the modem in offline mode:
+   ```
+   AT+CFUN=4
+   ```
+2. Write the root CA certificate to a security tag of your choosing (e.g. tag `42`):
+   ```
+   AT%CMNG=0,42,0,"-----BEGIN CERTIFICATE-----
+   <certificate content>
+   -----END CERTIFICATE-----"
+   ```
+   Where the credential types are: `0` = Root CA, `1` = Client cert, `2` = Client private key.
+3. Verify it was stored:
+   ```
+   AT%CMNG=1
+   ```
+4. Return to normal mode:
+   ```
+   AT+CFUN=1
+   ```
+5. In your application code, use the **same security tag** when setting up the TLS socket.
+
+> **Note:** Some modem firmware versions (e.g. 2.0.2) have issues with `AT%CMNG` commands, returning `CME ERROR 527`. If you encounter this, try downgrading to modem firmware 2.0.0 or upgrading to a newer release.
+
+#### Cipher compatibility
+
+Some servers (notably Azure) only accept specific TLS cipher suites. The nRF9160 modem supports the following cipher suites:
+
+- `TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384`
+- `TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256`
+- `TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256`
+
+If your server requires a cipher not in this list, consider placing a TLS-terminating proxy (e.g. Caddy, nginx) in front of your endpoint.
+
+#### Still not working?
+
+**Get a modem trace** to see exactly what's happening at the TLS layer. See the [Getting a modem trace](programming-and-debugging.md#getting-a-modem-trace) section for instructions.

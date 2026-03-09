@@ -90,8 +90,21 @@ setting things up:
 You now should be able to send over an `AT` and get the response `OK`. Remember
 to enable flow control on your external MCU as well!!
 
-For more information on this application, see
-[Nordic's documentation.](https://developer.nordicsemi.com/nRF_Connect_SDK/doc/latest/nrf/applications/serial_lte_modem/doc/slm_description.html#requirements)
+The Serial LTE Modem application exposes the modem's AT command interface over UART, allowing an external MCU to control LTE, GPS, and other modem features without running NCS itself. Key capabilities include:
+
+- **TCP/TLS and UDP/DTLS proxy** — the modem handles the network stack; your MCU sends/receives data over UART
+- **GNSS** — request location fixes via AT commands
+- **SMS** — send and receive SMS messages
+- **FOTA** — trigger firmware updates over the air
+
+To enable the TCP or UDP proxy, uncomment the relevant options in `prj.conf`:
+
+```
+# Use optional TCP/TLS Proxy
+#CONFIG_SLM_TCP_PROXY=y
+# Use optional UDP/DTLS Proxy
+#CONFIG_SLM_UDP_PROXY=y
+```
 
 **Firmware download**: here's a binary image of the example above running NCS
 version `bb259bfad1fa3572563444edb512fc8a6f12a3f4`:

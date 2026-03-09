@@ -1,6 +1,6 @@
 # Product Documentation
 
-This is the product documentation for the nRF9161 and nRF9151 Feather.
+This is the product documentation for the nRF9151 Feather.
 
 # Boards
 
@@ -12,18 +12,25 @@ This is the product documentation for the nRF9161 and nRF9151 Feather.
 
 # nRF9151 Feather
 
-- [Overview](./nrf9151-feather/overview.md)
-- [Using nRF Connect for VSCode](./nrf9151-feather/using-vscode.md)
-- [Using Circuit Dojo Zephyr Tools](./nrf9151-feather/building-and-programming.md)
+- [Overview](nrf9151-feather/overview.md)
+- [Specifications](nrf9151-feather/specs.md)
+- [Using Circuit Dojo Zephyr Tools (Recommended)](nrf9151-feather/sdk-setup-ui.md)
+- [Using nRF Connect for VSCode](nrf9151-feather/using-vscode.md)
+- [Updating modem firmware](nrf9151-feather/updating-modem-firmware.md)
+- [Debugging in VSCode](nrf9151-feather/debugging.md)
+- [Compliance](nrf9151-feather/compliance.md)
+- [Device Recovery](nrf9151-feather/device-recovery.md)
+- [Samples](nrf9151-feather/samples.md)
+- [Troubleshooting](nrf9151-feather/troubleshooting.md)
+- [Purchase](nrf9151-feather/purchase.md)
+- [Support](nrf9151-feather/support.md)
 
 # nRF9160 Feather
 
 - [Overview](./nrf9160-feather/overview.md)
 - [Specifications](./nrf9160-feather/specs.md)
 - [Getting Started](./nrf9160-feather/getting-started.md)
-  - [SDK Setup (Mac OS)](./nrf9160-feather/sdk-setup-mac.md)
-  - [SDK Setup (Windows)](./nrf9160-feather/sdk-setup-windows.md)
-  - [SDK Setup (Linux - Ubuntu)](./nrf9160-feather/sdk-setup-linux.md)
+  - [SDK Setup (UI)](./nrf9160-feather/sdk-setup-ui.md)
   - [Programming and Debugging](./nrf9160-feather/programming-and-debugging.md)
   - [Managing Modem Firmware](./nrf9160-feather/managing-mfw.md)
   - [nRF Connect for Desktop](./nrf9160-feather/nrf-connect-desktop.md)
@@ -41,6 +48,9 @@ This is the product documentation for the nRF9161 and nRF9151 Feather.
 - [Changelog](./nrf9160-feather/changelog.md)
 - [Thanks](./nrf9160-feather/thanks.md)
 - [Archive](./nrf9160-feather/archive.md)
+  - [SDK Setup (Mac OS)](./nrf9160-feather/sdk-setup-mac.md)
+  - [SDK Setup (Windows)](./nrf9160-feather/sdk-setup-windows.md)
+  - [SDK Setup (Linux - Ubuntu)](./nrf9160-feather/sdk-setup-linux.md)
   - [(Old) SDK Setup (Mac OS)](./nrf9160-feather/sdk-setup-mac-old.md)
   - [(Old) SDK Setup (Windows)](./nrf9160-feather/sdk-setup-windows-old.md)
   - [AGPS Example (Deprecated)](./nrf9160-feather/agps-sample.md)

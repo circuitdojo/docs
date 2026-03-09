@@ -45,7 +45,7 @@ it! Make sure that you have `CONFIG_BOOTLOADER_MCUBOOT=y` in your `prj.conf`
    3. **Hold the MODE button until the Blue LED illuminates**
 
    **V5 and newer note:** you can now get the nRF9160 Feather into bootloader
-   mode by running `zephyr-tools -b` inside VSCode.
+   mode by running `zephyr-tools -b` inside VSCode. This command is currently unsupported in Windows.
 
 2. Building your application if you haven't already with `west build`. It will
    create a folder called `build`. The file we care about is
@@ -313,9 +313,7 @@ each of the lines broken out.
 
    ![Wireshark](/img/programming-and-debugging/wireshark.png)
 
-   For more information, check out Nordic's
-   [original article](https://devzone.nordicsemi.com/nordic/cellular-iot-guides/b/getting-started-cellular/posts/how-to-get-modem-trace-using-trace-collector-in-nrf-connect)
-   on the subject.
+   Modem traces contain raw protocol-level data that can help diagnose cellular registration failures, TLS handshake errors, and other connectivity issues. The trace data follows the 3GPP format and can be decoded by Wireshark with the appropriate dissectors.
 
 ## Debugging in Visual Code
 

@@ -89,7 +89,9 @@ Run.
 
 ## Modem Firmware Update with nRF Connect for Desktop
 
-To update, you can use nRF Connect for Desktop. It's important to note that not all firmware is certified to work on every provider. For a full up-to-date list, check out [Nordic's documentation](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fstruct_nrftools%2Fstruct%2Fnrftools_nrfconnect.html).
+To update, you can use nRF Connect for Desktop. It's important to note that not all modem firmware versions are certified to work on every carrier. Check the modem firmware release notes on the [nRF9160 download page](https://www.nordicsemi.com/Products/Development-hardware/nRF9160-DK/Download#infotabs) for carrier certification details before upgrading.
+
+**Mac users:** when downloading modem firmware, your browser may automatically extract the `.zip` file. If this happens, re-compress the folder using the command line (`zip -r firmware.zip firmware_folder/`) rather than using Finder's "Compress" option, which can add macOS-specific artifacts that cause the update to fail. Alternatively, download the file using `wget` or `curl` to preserve the original `.zip`.
 
 **Another note:** you will need a [programmer and Tag Connect cable](nrf9160-programming-and-debugging.md#requirements-for-external-programming) in order to update the modem firmware.
 

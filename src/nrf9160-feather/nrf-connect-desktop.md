@@ -34,7 +34,7 @@ To install:
 5. Once installed click **open** and let the fun begin!
    ![nRF Connect For Desktop with LTE Link Monitor installed](/img/nrf-connect-desktop/nrf-connect-desktop.png)
 
-For more information check out [Nordic's Documentation.](https://nordicsemiconductor.github.io/pc-nrfconnect-docs/local_app_installation)
+If you need to install a local app that isn't listed in the nRF Connect For Desktop launcher, you can do so by clicking **Settings** (gear icon) in the bottom left corner and navigating to the **Apps** tab. From there, click **Install from local file** and select the `.tgz` or `.tar.gz` app package you downloaded.
 
 ### Using with LTE Link Monitor
 
