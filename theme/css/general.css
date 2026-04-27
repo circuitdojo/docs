@@ -2,6 +2,13 @@
 
 @import "variables.css";
 
+/* Font Awesome SVG icons (mdbook 0.5+) */
+.fa-svg svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
 :root {
   /* Browser default font-size is 16px, this way 1 rem = 10px */
   font-size: 62.5%;

@@ -89,7 +89,8 @@ a > .hljs {
   padding: 0;
   color: inherit;
 }
-.icon-button i {
+.icon-button i,
+.icon-button .fa-svg {
   margin: 0;
 }
 
@@ -128,14 +129,17 @@ a > .hljs {
 .mobile-nav-chapters,
 .mobile-nav-chapters:visited,
 .menu-bar .icon-button,
-.menu-bar a i {
+.menu-bar a i,
+.menu-bar a .fa-svg {
   color: var(--icons);
 }
 
 .menu-bar i:hover,
+.menu-bar .fa-svg:hover,
 .menu-bar .icon-button:hover,
 .nav-chapters:hover,
-.mobile-nav-chapters i:hover {
+.mobile-nav-chapters i:hover,
+.mobile-nav-chapters .fa-svg:hover {
   color: var(--icons-hover);
 }
 

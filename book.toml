@@ -1,12 +1,11 @@
 [book]
 authors = ["Jared Wolff"]
 language = "en"
-multilingual = false
 src = "src"
 title = "Product Documentation"
 
 [build]
-# create-missing = false
+create-missing = true
 
 [output.html]
 no-section-label = true
