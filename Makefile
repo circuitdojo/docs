@@ -38,7 +38,7 @@ clean:
 
 .PHONY: serve
 serve:
-	mdbook serve
+	mdbook serve -p 3001
 
 .PHONY: ssh
 ssh:
@@ -47,19 +47,29 @@ ssh:
 .PHONY: build
 build:
 	@echo "🍳 Generating site"
-	@echo $(IMAGES)
+	@echo "Processing images: $(IMAGES)"
 	mdbook build
+	# Create optimized directory if it doesn't exist
+	mkdir -p $(OPTIMIZED_DIR)/
 	rsync -av --del -f"+ */" -f"- *" $(CONTENT_DIR)/ $(OPTIMIZED_DIR)/
 
 .PHONY: optimize
 optimize: build $(OPTIMIZED_IMAGES)
 	@echo "🧂 Optimizing images"
+	# Copy optimized images to destination
 	rsync -r $(OPTIMIZED_DIR)/ $(DEST_DIR)/
 	du -sh $(CONTENT_DIR)/
 	du -sh $(DEST_DIR)/
 
+# Rule to handle image optimization with better error handling
 $(OPTIMIZED_IMAGES):
-	convert -strip -compress JPEG -resize '730>' $(subst $(OPTIMIZED_DIR)/,$(CONTENT_DIR)/,$@) $@
+	@echo "Processing image: $(subst $(OPTIMIZED_DIR)/,$(CONTENT_DIR)/,$@)"
+	@if [ -f "$(subst $(OPTIMIZED_DIR)/,$(CONTENT_DIR)/,$@)" ]; then \
+		echo "Converting $(subst $(OPTIMIZED_DIR)/,$(CONTENT_DIR)/,$@) to $@"; \
+		magick convert -strip -compress JPEG -resize '730>' "$(subst $(OPTIMIZED_DIR)/,$(CONTENT_DIR)/,$@)" "$@" || true; \
+	else \
+		echo "Warning: Source image not found: $(subst $(OPTIMIZED_DIR)/,$(CONTENT_DIR)/,$@)"; \
+	fi
 
 .PHONY: deploy
 deploy: all

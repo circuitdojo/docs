@@ -164,42 +164,40 @@ not vertical as seen in the pictures.
 
 ## Securing the Bootloader
 
-In order to deliver secure over the air updates we need to generate our own
-signing key. Here's the (simplified) process:
-
-- Change directories to **_/opt/nordic/ncs/v1.x.x/bootloader/mcuboot_**
-- Run the image generation script:
+By default, MCUboot uses a built-in signing key that is **not secure**. You'll see this warning during build:
 
 ```
-scripts/imgtool.py keygen -k your-key-rsa-2048.pem -t rsa-2048
+WARNING: Using default MCUboot signing key file, this file is for debug use only and is not secure!
 ```
 
-- Create a **mcuboot.conf** file in your app with the included contents:
+To deliver secure over-the-air updates, you need to generate your own signing key. Here's the process:
 
-```
-CONFIG_BOOT_SIGNATURE_TYPE_RSA=y
-CONFIG_BOOT_SIGNATURE_KEY_FILE="your-key-rsa-2048.pem"
-```
+1. Generate an ECDSA-P256 key using `imgtool`:
 
-- In **CMakeLists.txt** add the following lines:
+   ```
+   pip install imgtool
+   imgtool keygen -k your-signing-key.pem -t ecdsa-p256
+   ```
 
-```
-# MCUboot related
-list(APPEND mcuboot_OVERLAY_CONFIG
-  "${CMAKE_CURRENT_SOURCE_DIR}/mcuboot.conf"
-  )
-```
+2. Place the `.pem` file in your application root directory (next to `prj.conf`).
 
-Then start a pristine build using **west:**
+3. In your `sysbuild.conf`, point to the key file:
 
-```
-west build -b circuitdojo_feather_nrf9160_ns -p
-```
+   ```
+   SB_CONFIG_BOOTLOADER_MCUBOOT=y
+   SB_CONFIG_BOOT_SIGNATURE_KEY_FILE="${APPLICATION_CONFIG_DIR}/your-signing-key.pem"
+   ```
 
-A pristine build  should happen before releasing that way the version data is up
-to date in the app_update.binIt's critical not to
-lose **your-key-rsa-2048.pem** as it's the key for (secure) OTA updates to
-succeed.
+4. Then start a pristine build using **west:**
+
+   ```
+   west build -b circuitdojo_feather_nrf9160_ns -p --sysbuild
+   ```
+
+   Make sure you're building with `--sysbuild` or have it enabled in the VSCode extension (on by default).
+
+A pristine build should happen before releasing so the version data is up to date. For newer versions of the SDK, the update artifact is located at `build/dfu_application.zip` instead of `app_update.bin`.
+It's critical not to lose **your-signing-key.pem** as it's the key for (secure) OTA updates to succeed.
 
 ## Programming with the nRF5340-DK
 

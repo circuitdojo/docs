@@ -26,7 +26,7 @@
       - Cat-M1: B1, B2, B3, B4, B5, B8, B12, B13, B14, B17, B18, B19, B20, B25, B26, B28, B66
       - Cat-NB1/NB2: B1, B2, B3, B4, B5, B8, B12, B13, B17, B18, B20, B25, B26, B28, B66
     - Supports 4FF Nano SIM
-- Micro USB connection for USB-to-Serial and DFU
+- USB-C connection for USB-to-Serial and DFU
 - Pre-programmed MCUBoot bootloader
 - External NOR Flash by Winbond
   - 4MB of space (Upgraded for all boards as of August 2, 2020!)
@@ -125,8 +125,8 @@ The nRF9160 Feather has been tested with these approved antennas. They're chosen
 | H2B4MH1F2F0100  | Unictron Technologies | [Link][uni-ds]             | Offered as an addon |
 | ANT-LTE-RPC-UFL | Linx                  | [Link][ant-lte-rpc-ufl-ds] | GPS/GNSS, Rigid     |
 
-[uni-ds]: https://www.unictron.com/wp-content/uploads/H2B4MH1F2F0100.pdf
+[uni-ds]: https://www.unictron.com/wp-content/uploads/datasheet/H2B4MH1F2F0100.pdf
 [uni-pricing]: https://octopart.com/h2b4mh1f2f0100-unictron-93186548?r=sp
-[ant-lte-rpc-ufl-ds]: https://linxtechnologies.com/wp/wp-content/uploads/ant-lte-rpc-ccc-ds.pdf
+[ant-lte-rpc-ufl-ds]: https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=ANT-LTE-RPC-ccc&DocType=Data+Sheet&DocLang=English&DocFormat=pdf&PartCntxt=ANT-LTE-RPC-UFL
 
 **Only tested antennas are supported**. If you choose to use a different one, proceed at your own risk!

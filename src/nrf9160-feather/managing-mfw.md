@@ -36,6 +36,8 @@ Then load to your device:
 ![Loading](/img/mfw-update/load.png)
 ![Load complete](/img/mfw-update/load-in-progress.png)
 
+> **Note for older boards (pre-v5):** the auto-reset after `Load via Bootloader` only works on v5 and later hardware. On older boards the upload finishes but the `mfw_update` sample does not start automatically — **power-cycle the board or press RESET manually** before running the Python script. Otherwise `update_modem.py` will time out because the sample isn't actually running.
+
 ### Running Python script
 
 First you need to install the dependencies by running the following within `samples/mfw_update/`:
@@ -51,6 +53,8 @@ python3 update_modem.py mfw_nrf9160_1.3.0.zip /dev/tty.SLAB_USBtoUART 1000000
 ```
 
 **Note:** `update_modem.py` is located in NFED under the `nfed/samples/mfw_update/` path.
+
+**Baud rate:** use `1000000` — that's the rate the `mfw_update` sample expects. Higher rates are not supported.
 
 Here's what it should look like at the end of the process.
 

@@ -1,6 +1,10 @@
 # Overview
 
-![nRF9161 Feather](img/nRF9151_Feather_Front.jpg)
+![nRF9151 Feather](img/nRF9151_Feather.png)
+
+## Don't have a nRF9151 Feather?
+
+[Purchase your nRF9151 Feather here](./purchase.md)
 
 ## Getting Started:
 
@@ -24,6 +28,6 @@ Advanced LTE-M, NB-IoT and DECT NR+ Support: With the nRF9151 SiP at its core, t
 
 **Enhanced Security Features:** Incorporates Arm TrustZone® technology for trusted execution and Arm CryptoCell™ for robust security, ensuring your IoT solutions are secure against potential cyber threats.
 
-**Developer-Friendly:** Zephyr RTOS Support: Fully compatible with the Zephyr RTOS through the Circuit Dojo Zephyr Tools Plugin on VSCode
+**Developer-Friendly:** Zephyr RTOS Support: Fully compatible with the Zephyr RTOS through the Circuit Dojo Zephyr Tools Plugin and nRF Connect for VSCode
 
 **No Need for External Programmers:** Features a built-in CMSIS DAP programmer for direct programming over USB, reducing the need for additional hardware!

@@ -24,7 +24,7 @@ Once loaded it will also install all necessary VSCode dependencies.
 Then, install `git` and `python` if you don't have them already:
 
 - Download and install `git` [from here.](https://git-scm.com/download/win)
-- Download and install `python` [from here.](https://www.python.org/ftp/python/3.9.9/python-3.9.9-amd64.exe)
+- Download and install `python` [from here.](https://www.python.org/downloads/)
 
 ### Run Setup
 
@@ -85,7 +85,7 @@ Once the build completes you should get a **Build complete!** popup along with s
 
 **Having trouble?** You may need to install the [Silabs VCP driver.](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers). Download and install the **CP210x VCP Windows** option.
 
-For more info in using `newtmgr` checkout the [programming section](nrf9160-programming-and-debugging.md#booloader-use) of this documentation.
+For more info in using `newtmgr` checkout the [programming section](nrf9160-feather/programming-and-debugging.md#bootloader-use) of this documentation.
 
 ## Testing it
 

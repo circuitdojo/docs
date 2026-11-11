@@ -86,6 +86,12 @@ Then select the BAUD. (**Important!** The nRF19160 Feather _only_ supports `1000
 sudo usermod -a -G dialout <username>
 ```
 
+For Arch/CachyOS you'll need to run:
+
+```
+sudo usermod -a -G uucp $USER
+```
+
 This allows you to open a serial port _without_ having to use `sudo`.
 
 For more info in using `newtmgr` checkout the [programming section](nrf9160-programming-and-debugging.md#booloader-use) of this documentation.

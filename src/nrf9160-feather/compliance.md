@@ -14,19 +14,11 @@ To make things easier for you, the nRF9160 Feather comes pre-tested and ready fo
 
 ## CE Compliance
 
-**Current status:** Compliant
+**Current status:** Compliant [Certificate of compliance](files/nrf9160-feather-ce-certificate.pdf)
 
-## FCC Part15 Compliance
+## FCC Part15 + ISED (IC) Compliance
 
-**Current status:** Compliant
-
-## ISED (IC) Compliance
-
-**Current status:** Compliant
-
-## Verizon Network Certification
-
-**Current status:** Certified
+**Current status:** Compliant. [Certificate of compliance](files/nrf9160-feather-part15-certificate.pdf)
 
 ## FCC Pre-certification and Markings
 

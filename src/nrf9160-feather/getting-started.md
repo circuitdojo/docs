@@ -25,9 +25,7 @@ There are some important things about the nRF9160 Feather before you get started
 
 Instructions below are based on using Microsoft's Visual Studio Code as your workspace. While you may choose a different editor, most of the steps remain the same.
 
-- [Mac OS](/nrf9160-feather/sdk-setup-mac.md)
-- [Windows](/nrf9160-feather/sdk-setup-windows.md)
-- [Linux](/nrf9160-feather/sdk-setup-linux.md)
+- [All platforms](/nrf9160-feather/sdk-setup-ui.md)
 
 ## Getting Started Sections
 

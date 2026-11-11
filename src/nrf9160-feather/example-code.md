@@ -90,6 +90,8 @@ Pay attention to the progress in the bottom console.
 
 Once complete, the extension will reset your device and should start executing!
 
+> **Note for older boards (pre-v5):** the auto-reset after `Load via Bootloader` only works on v5 and later hardware (with the buttonless DFU/RESET routing). On older boards the upload finishes but the new firmware does not start automatically — you have to **power-cycle the board or press RESET manually** to boot into the new image. If you connect to the serial console and see no output after a successful upload, that's why.
+
 **Important:** make sure you close all console sessions with your nRF9160
 Feather before programming using `newtmgr`. Otherwise the `newtmgr` image upload
 will timeout.
