@@ -14,6 +14,7 @@ This is the product documentation for the nRF9151 Feather.
 
 - [Overview](nrf9151-feather/overview.md)
 - [Specifications](nrf9151-feather/specs.md)
+- [Pin Map](nrf9151-feather/pinmap.md)
 - [Using Circuit Dojo Zephyr Tools (Recommended)](nrf9151-feather/sdk-setup-ui.md)
 - [Using nRF Connect for VSCode](nrf9151-feather/using-vscode.md)
 - [Building & Programming](nrf9151-feather/building-and-programming.md)
