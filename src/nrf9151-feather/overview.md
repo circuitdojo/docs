@@ -16,7 +16,7 @@ The nRF9151 Feather v1 is the latest evolution in the line of high-efficiency, l
 
 ## Key Features:
 
-Advanced LTE-M, NB-IoT and DECT NR+ Support: With the nRF9151 SiP at its core, the nRF9151 Feather offers robust connectivity for IoT devices, supporting both LTE-M, NB-IoT and DECT NR+ ensuring your projects are ready for global deployment right out of the box.
+LTE-M, NB-IoT and DECT NR+ Support: The nRF9151 Feather is built around the nRF9151 SiP, which supports LTE-M, NB-IoT and DECT NR+. The board is DECT NR+ capable, but DECT NR+ has not been compliance tested on it. See [Compliance](compliance.md#dect-nr).
 
 **Integrated GPS:** Equipped with GPS capabilities, this board is ideal for applications requiring precise location tracking, such as asset tracking, logistics, and smart city applications.
 

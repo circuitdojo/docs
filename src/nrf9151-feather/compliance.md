@@ -20,6 +20,10 @@ To make things easier for you, the nRF9151 Feather comes pre-tested and ready fo
 
 **Current status:** Compliant. [Certificate of compliance](files/nrf9151-feather-ce-certificate.pdf)
 
+## DECT NR+
+
+**Current status:** Capable but untested. No compliance testing has been done for DECT NR+ on the nRF9151 Feather, including EU radio spectrum testing to ETSI EN 301 406-2. The compliance status and certificates on this page do not cover DECT NR+ operation. We are not aware of any FCC certification for DECT NR+ on the nRF9151 module; Nordic currently lists only EU and UK certificates for it. If you use DECT NR+, you are responsible for any testing and certification required where you operate it.
+
 ## Reach & RoHS Compliance
 
 **Current status:** Compliant. [Certificate of compliance](files/nrf9151-feather-reach-rohs-certificate.pdf)

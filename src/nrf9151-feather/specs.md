@@ -48,7 +48,7 @@
     - Power saving features: DRX, eDRX, PSM
     - IP v4/v6 stack
     - Secure socket (TLS/DTLS) API
-  - DECT NR+:
+  - DECT NR+ (capable, not compliance tested, see [Compliance](compliance.md#dect-nr)):
     - NR+ band: 1, 2, 9, 22
   - Supports 4FF Nano SIM and MFF2 footprint
 - Raspberry Pi RP2040 as CMSIS-DAP programmer

@@ -117,6 +117,8 @@ In production, remove this guard or compile it out with a Kconfig flag. If you d
 
 ## DECT NR+ Samples
 
+> **Warning:** The nRF9151 Feather is DECT NR+ capable, but DECT NR+ has not been compliance tested on it, and these samples transmit. The board's FCC Part 15B testing does not cover radio transmission. Confirm that you're authorized to transmit on the selected frequency where you are before running them. See [Compliance](compliance.md#dect-nr).
+
 The nRF9151 supports DECT NR+ (Digital Enhanced Cordless Telecommunications New Radio), a license-free radio standard. Nordic provides two samples in the NCS repository under `nrf/samples/dect/dect_phy/`:
 
 - **`hello_dect`** — minimal example that transmits a DECT NR+ beacon. Good starting point for understanding the PHY layer API.
