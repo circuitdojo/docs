@@ -2,11 +2,11 @@
 
 <style>
   .pinout {
-    --pm-ink: var(--fg);
-    --pm-muted: rgb(120, 126, 138);
+    --pm-ink: var(--fg-strong, var(--fg));
+    --pm-muted: var(--fg-muted, #78716c);
     --pm-surface: #fff;
     --pm-line: var(--table-border-color);
-    --pm-leader: #8a8a90;
+    --pm-leader: var(--color-stone-400, #a8a29e);
     --power: #c82d2d;   --power-fg: #fff;
     --ground: #1e1e20;  --ground-fg: #fff;
     --control: #f0be1e; --control-fg: #1e1e1e;
@@ -30,9 +30,9 @@
   .pm-legend button[aria-pressed="true"] { transform: translateY(-1px); box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--c); }
   .pm-hint { color: var(--pm-muted); font-size: 0.85em; margin: 0; }
 
-  /* diagram: everything is sized in cqw so it scales like an image */
-  .pm-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .pm-diagram { container-type: inline-size; min-width: 680px; position: relative; }
+  /* diagram: everything is sized in cqw so it scales smoothly to any viewport width */
+  .pm-scroll { overflow-x: visible; }
+  .pm-diagram { container-type: inline-size; width: 100%; position: relative; }
   .pm-lane { position: relative; height: 27cqw; }
   .pm-board { position: relative; }
   .pm-board img { display: block; width: 100%; height: auto; margin: 0; }
@@ -41,19 +41,19 @@
   .pm-lane.pm-top .pm-col { bottom: 0.6cqw; flex-direction: column-reverse; }
   .pm-lane.pm-bottom .pm-col { top: 0.6cqw; flex-direction: column; }
   .pm-num { width: 100%; height: 2.6cqw; border-radius: 0.6cqw; display: grid; place-items: center;
-    background: var(--pm-surface); color: var(--pm-ink); box-shadow: inset 0 0 0 0.12cqw var(--pm-leader);
+    background: var(--pm-surface); color: var(--pm-ink); box-shadow: inset 0 0 0 max(1px, 0.12cqw) var(--pm-leader);
     font-weight: 700; font-size: 1.45cqw; }
   .pm-pill { width: 100%; height: 11.5cqw; border-radius: 999px; display: flex; align-items: center; justify-content: center;
     writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
   .pm-pill.pm-label { background: var(--c); color: var(--fg-c); font-weight: 700; font-size: 1.6cqw; }
   .pm-pill.pm-gpio { height: 10.5cqw; background: var(--pm-surface); color: var(--pm-ink);
-    box-shadow: inset 0 0 0 0.14cqw var(--c); font-family: var(--mono-font); font-size: 1.4cqw; }
+    box-shadow: inset 0 0 0 max(1px, 0.14cqw) var(--c); font-family: var(--mono-font); font-size: 1.4cqw; }
   .pm-pill.pm-empty { visibility: hidden; }
   .pm-hdr { position: absolute; font-weight: 700; font-size: 1.8cqw; color: var(--pm-ink); transform: translateX(-100%); }
   .pm-lane.pm-top .pm-hdr { bottom: 0.7cqw; }
   .pm-lane.pm-bottom .pm-hdr { top: 0.7cqw; }
 
-  .pm-leader { position: absolute; width: 0.18cqw; background: var(--pm-leader); transform: translateX(-50%); }
+  .pm-leader { position: absolute; width: max(1px, 0.18cqw); background: var(--pm-leader); transform: translateX(-50%); }
   .pm-leader::after { content: ""; position: absolute; left: 50%; width: 0.7cqw; height: 0.7cqw; border-radius: 50%;
     background: var(--pm-leader); transform: translateX(-50%); }
   .pm-leader.pm-up::after { bottom: -0.35cqw; }

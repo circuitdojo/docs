@@ -2,7 +2,8 @@
 authors = ["Jared Wolff"]
 language = "en"
 src = "src"
-title = "Product Documentation"
+title = "Circuit Dojo Docs"
+description = "Product documentation, hardware specifications, pin maps, and Zephyr RTOS guides for Circuit Dojo nRF9151 & nRF9160 Feather boards."
 
 [build]
 create-missing = true

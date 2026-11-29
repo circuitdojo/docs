@@ -1,0 +1,87 @@
+/*
+ * Warm-dark Highlight.js theme tuned for Circuit Dojo's stone-900 (#1c1917) code blocks
+ */
+
+.hljs {
+  display: block;
+  overflow-x: auto;
+  background: #1c1917;
+  color: #f5f5f4;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: #a8a29e;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-subst {
+  color: #fbbf24;
+  font-weight: 500;
+}
+
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+  color: #86efac;
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-params {
+  color: #fdba74;
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-selector-id {
+  color: #93c5fd;
+}
+
+.hljs-type,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-class .hljs-title {
+  color: #fcd34d;
+}
+
+.hljs-variable,
+.hljs-template-variable,
+.hljs-attribute,
+.hljs-attr,
+.hljs-tag,
+.hljs-name,
+.hljs-regexp,
+.hljs-link,
+.hljs-selector-class {
+  color: #fda4af;
+}
+
+.hljs-meta,
+.hljs-meta-keyword {
+  color: #c4b5fd;
+}
+
+.hljs-meta-string {
+  color: #86efac;
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: 700;
+}
+
+.hljs-addition {
+  background-color: rgba(34, 197, 94, 0.14);
+}
+
+.hljs-deletion {
+  color: #fca5a5;
+  background-color: rgba(239, 68, 68, 0.14);
+}

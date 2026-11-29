@@ -23,13 +23,15 @@ function detectOS() {
 
 // Usage
 var os = detectOS();
-console.log("Operating System:", os);
 
 (function updateKeybindings() {
   const os = detectOS();
   const isMac = os === "Mac" || os === "iOS";
 
   function processKeybinding(element) {
+    if (!element.textContent.includes("|")) {
+      return;
+    }
     const [macKeybinding, linuxKeybinding] = element.textContent.split("|");
     element.textContent = isMac ? macKeybinding : linuxKeybinding;
     element.classList.add("keybinding");

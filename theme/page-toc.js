@@ -1,89 +1,76 @@
-let scrollTimeout;
+(function () {
+  let scrollTimeout = null;
+  const HEADER_OFFSET = 112;
 
-const listenActive = () => {
-  const elems = document.querySelector(".pagetoc").children;
-  [...elems].forEach((el) => {
-    el.addEventListener("click", (event) => {
-      clearTimeout(scrollTimeout);
-      [...elems].forEach((el) => el.classList.remove("active"));
-      el.classList.add("active");
-      // Prevent scroll updates for a short period
-      scrollTimeout = setTimeout(() => {
-        scrollTimeout = null;
-      }, 100); // Adjust timing as needed
+  function initPageToc() {
+    const sidetoc = document.querySelector(".sidetoc");
+    const pagetoc = document.querySelector(".pagetoc");
+    if (!sidetoc || !pagetoc) return;
+
+    const main = document.querySelector("#mdbook-content main");
+    if (!main) return;
+
+    const headers = Array.from(main.querySelectorAll("h2 a.header, h3 a.header, h4 a.header"));
+    if (headers.length === 0) {
+      sidetoc.classList.add("is-empty");
+      return;
+    }
+
+    const links = headers.map((header) => {
+      const link = document.createElement("a");
+      link.textContent = header.textContent;
+      link.href = header.getAttribute("href");
+      link.className = "pagetoc-" + header.parentElement.tagName;
+      pagetoc.appendChild(link);
+      return { header, link };
     });
-  });
-};
 
-const getPagetoc = () =>
-  document.querySelector(".pagetoc") || autoCreatePagetoc();
+    function setActive(activeLink) {
+      links.forEach(({ link }) => {
+        link.classList.toggle("active", link === activeLink);
+      });
+    }
 
-const autoCreatePagetoc = () => {
-  const main = document.querySelector("#content > main");
-  const content = Object.assign(document.createElement("div"), {
-    className: "content-wrap",
-  });
+    links.forEach(({ link }) => {
+      link.addEventListener("click", () => {
+        clearTimeout(scrollTimeout);
+        setActive(link);
+        scrollTimeout = setTimeout(() => {
+          scrollTimeout = null;
+        }, 500);
+      });
+    });
 
-    // Check if there are any heading elements in the main content
-    const hasHeadings = Array.from(main.querySelectorAll("h1, h2, h3, h4, h5, h6")).length > 0;
-  
-    if (hasHeadings) {
-      console.log("has headings");
-      // Only proceed if there are headings
-      content.append(...main.childNodes);
-      main.prepend(content);
-      main.insertAdjacentHTML(
-        "afterbegin",
-        '<div class="sidetoc"><nav class="pagetoc"></nav></div>',
-      );
-    } else {
-      console.log("no contents");
-        // If there are no headings, remove the TOC if it exists
-        const sidetoc = main.querySelector(".sidetoc");
-        if (sidetoc) {
-          sidetoc.remove();
+    function updateOnScroll() {
+      if (scrollTimeout) return;
+
+      const atBottom =
+        window.scrollY > 0 &&
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
+      if (atBottom) {
+        setActive(links[links.length - 1].link);
+        return;
+      }
+
+      let current = links[0].link;
+      for (let i = 0; i < links.length; i++) {
+        const rect = links[i].header.getBoundingClientRect();
+        if (rect.top <= HEADER_OFFSET) {
+          current = links[i].link;
+        } else {
+          break;
         }
+      }
+      setActive(current);
     }
 
-  return document.querySelector(".pagetoc");
-};
-const updateFunction = () => {
-  if (scrollTimeout) return; // Skip updates if within the cooldown period from a click
-  const headers = [...document.getElementsByClassName("header")];
-  const scrolledY = window.scrollY;
-  let lastHeader = null;
-
-  // Find the last header that is above the current scroll position
-  for (let i = headers.length - 1; i >= 0; i--) {
-    if (scrolledY >= headers[i].offsetTop) {
-      lastHeader = headers[i];
-      break;
-    }
+    updateOnScroll();
+    window.addEventListener("scroll", updateOnScroll, { passive: true });
   }
 
-  const pagetocLinks = [...document.querySelector(".pagetoc").children];
-  pagetocLinks.forEach((link) => link.classList.remove("active"));
-
-  if (lastHeader) {
-    const activeLink = pagetocLinks.find(
-      (link) => lastHeader.href === link.href,
-    );
-    if (activeLink) activeLink.classList.add("active");
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPageToc);
+  } else {
+    initPageToc();
   }
-};
-
-window.addEventListener("load", () => {
-  const pagetoc = getPagetoc();
-  const headers = [...document.getElementsByClassName("header")];
-  headers.forEach((header) => {
-    const link = Object.assign(document.createElement("a"), {
-      textContent: header.text,
-      href: header.href,
-      className: `pagetoc-${header.parentElement.tagName}`,
-    });
-    pagetoc.appendChild(link);
-  });
-  updateFunction();
-  listenActive();
-  window.addEventListener("scroll", updateFunction);
-});
+})();

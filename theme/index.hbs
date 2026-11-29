@@ -11,7 +11,6 @@
         <base href="{{ base_url }}">
         {{/if}}
 
-
         <!-- Custom HTML head -->
         {{> head}}
 
@@ -19,7 +18,27 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
-        <link rel="shortcut icon" href="{{ resource "favicon.ico" }}">
+        <!-- Open Graph & Twitter Card -->
+        <meta property="og:site_name" content="Circuit Dojo">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="{{ title }}">
+        <meta property="og:description" content="{{ description }}">
+        <meta property="og:image" content="https://docs.circuitdojo.com/brand/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="{{ title }}">
+        <meta name="twitter:description" content="{{ description }}">
+        <meta name="twitter:image" content="https://docs.circuitdojo.com/brand/og-image.png">
+
+        <!-- Favicons (matching circuitdojo.com) -->
+        <link rel="icon" type="image/svg+xml" href="{{ path_to_root }}brand/bulb.svg">
+        <link rel="icon" type="image/png" sizes="32x32" href="{{ path_to_root }}brand/favicon-32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="{{ path_to_root }}brand/favicon-16.png">
+        <link rel="icon" href="{{ path_to_root }}brand/favicon.ico" sizes="any">
+        <link rel="apple-touch-icon" sizes="180x180" href="{{ path_to_root }}brand/apple-touch-icon.png">
+
+        <!-- Core Stylesheets -->
         <link rel="stylesheet" href="{{ resource "css/variables.css" }}">
         <link rel="stylesheet" href="{{ resource "css/general.css" }}">
         <link rel="stylesheet" href="{{ resource "css/chrome.css" }}">
@@ -27,13 +46,13 @@
         <link rel="stylesheet" href="{{ resource "css/print.css" }}" media="print">
         {{/if}}
 
-        <!-- Fonts -->
+        <!-- Self-hosted Inter & Fraunces Variable -->
         <link rel="stylesheet" href="{{ resource "fonts/fonts.css" }}">
 
         <!-- Highlight.js Stylesheets -->
         <link rel="stylesheet" id="mdbook-highlight-css" href="{{ resource "highlight.css" }}">
-        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="{{ resource "tomorrow-night.css" }}">
-        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="{{ resource "ayu-highlight.css" }}">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="{{ resource "tomorrow-night.css" }}" disabled>
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="{{ resource "ayu-highlight.css" }}" disabled>
 
         <!-- Custom theme stylesheets -->
         {{#each additional_css}}
@@ -44,9 +63,10 @@
         <!-- MathJax -->
         <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
         {{/if}}
+
         <!-- Umami analytics (self-hosted) -->
         <script defer src="https://analytics.circuitdojo.com/script.js" data-website-id="d96b63f5-172f-4282-aa87-05db3096ef58"></script>
-  </head>
+    </head>
     <body class="no-js">
     <div id="body-container">
         <!-- Provide site root to javascript -->
@@ -55,16 +75,15 @@
             var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "{{ preferred_dark_theme }}" : "{{ default_theme }}";
         </script>
 
-        <!-- Set the theme before any content is loaded, prevents flash -->
+        <!-- Enforce light theme (matching circuitdojo.com) and prevent flash -->
         <script>
-            var theme;
-            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
-            if (theme === null || theme === undefined) { theme = default_theme; }
+            var theme = 'light';
+            try { localStorage.setItem('mdbook-theme', theme); } catch(e) { }
             var html = document.querySelector('html');
-            html.classList.remove('{{ default_theme }}')
+            html.classList.remove('{{ default_theme }}');
             html.classList.add(theme);
             var body = document.querySelector('body');
-            body.classList.remove('no-js')
+            body.classList.remove('no-js');
             body.classList.add('js');
         </script>
 
@@ -72,15 +91,8 @@
 
         <!-- Hide / unhide sidebar before it is displayed -->
         <script>
-            var body = document.querySelector('body');
-            var sidebar = null;
+            var sidebar = document.body.clientWidth >= 1080 ? 'visible' : 'hidden';
             var sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
-            if (document.body.clientWidth >= 1080) {
-                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
-                sidebar = sidebar || 'visible';
-            } else {
-                sidebar = 'hidden';
-            }
             sidebar_toggle.checked = sidebar === 'visible';
             html.classList.remove('sidebar-visible');
             if (sidebar === 'visible') {
@@ -88,8 +100,67 @@
             }
         </script>
 
-        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+        <!-- Unified Sticky Site Header (matching circuitdojo.com) -->
+        <header id="mdbook-menu-bar" class="menu-bar sticky" aria-label="Global">
+            <div class="header-inner">
+                <div class="left-buttons">
+                    <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" role="button" tabindex="0" title="Toggle navigation" aria-label="Toggle navigation" aria-controls="mdbook-sidebar">
+                        <svg class="ui-icon" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" />
+                        </svg>
+                    </label>
+                    <a href="https://www.circuitdojo.com" class="site-brand">
+                        <img src="{{ path_to_root }}brand/bulb.svg" class="site-brand-logo" alt="Circuit Dojo logo" width="28" height="28">
+                        <span class="site-brand-name">Circuit Dojo</span>
+                    </a>
+                    <!-- Hidden theme controls retained for mdBook book.js compatibility -->
+                    <span class="menu-title" hidden aria-hidden="true"></span>
+                    <button style="display: none;" id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list"></button>
+                    <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                        <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                        <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                        <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                        <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                        <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                    </ul>
+                </div>
+
+                <nav class="site-nav" aria-label="Primary">
+                    <a href="https://www.circuitdojo.com/#products" class="site-nav-link">Products</a>
+                    <a href="https://www.circuitdojo.com/posts" class="site-nav-link">Blog</a>
+                    <a href="{{ path_to_root }}index.html" class="site-nav-link is-active">Docs</a>
+                    <a href="https://community.circuitdojo.com" class="site-nav-link">Community</a>
+                </nav>
+
+                <div class="right-buttons">
+                    {{#if search_enabled}}
+                    <button id="mdbook-search-toggle" class="search-trigger" type="button" title="Search docs (Shortcut: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="mdbook-searchbar">
+                        <svg class="search-trigger-icon" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                        </svg>
+                        <span class="search-trigger-label">Search docs…</span>
+                        <span class="search-trigger-kbd" aria-hidden="true">S</span>
+                    </button>
+                    {{/if}}
+                    {{#if git_repository_url}}
+                    <a href="{{git_repository_url}}" class="icon-button" title="Git repository" aria-label="Git repository">
+                        <svg class="ui-icon" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M10 .333A9.911 9.911 0 0 0 6.866 19.65c.5.092.678-.215.678-.477 0-.237-.01-1.017-.014-1.845-2.757.6-3.338-1.169-3.338-1.169a2.627 2.627 0 0 0-1.1-1.451c-.9-.615.07-.6.07-.6a2.084 2.084 0 0 1 1.518 1.021 2.11 2.11 0 0 0 2.884.823c.044-.503.268-.973.63-1.325-2.2-.25-4.516-1.1-4.516-4.9A3.832 3.832 0 0 1 4.7 7.068a3.56 3.56 0 0 1 .095-2.623s.832-.266 2.726 1.016a9.409 9.409 0 0 1 4.962 0c1.89-1.282 2.717-1.016 2.717-1.016.366.83.402 1.768.1 2.623a3.827 3.827 0 0 1 1.02 2.659c0 3.807-2.319 4.644-4.525 4.889a2.366 2.366 0 0 1 .673 1.834c0 1.326-.012 2.394-.012 2.72 0 .263.18.572.681.475A9.911 9.911 0 0 0 10 .333Z" clip-rule="evenodd" />
+                        </svg>
+                    </a>
+                    {{/if}}
+                </div>
+            </div>
+        </header>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Documentation navigation">
             <div class="sidebar-scrollbox">
+                <nav class="sidebar-site-nav" aria-label="Circuit Dojo site navigation">
+                    <a href="https://www.circuitdojo.com/#products" class="sidebar-site-link">Products</a>
+                    <a href="https://www.circuitdojo.com/posts" class="sidebar-site-link">Blog</a>
+                    <a href="{{ path_to_root }}index.html" class="sidebar-site-link is-active">Docs</a>
+                    <a href="https://community.circuitdojo.com" class="sidebar-site-link">Community</a>
+                </nav>
                 {{#toc}}{{/toc}}
             </div>
             <div style="display: none;" id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
@@ -97,91 +168,157 @@
             </div>
         </nav>
 
-        <!-- Track and set sidebar scroll position -->
-        <script>
-            var sidebarScrollbox = document.querySelector('#mdbook-sidebar .sidebar-scrollbox');
-            sidebarScrollbox.addEventListener('click', function(e) {
-                if (e.target.tagName === 'A') {
-                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
-                }
-            }, { passive: true });
-            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
-            sessionStorage.removeItem('sidebar-scroll');
-            if (sidebarScrollTop) {
-                // preserve sidebar scroll position when navigating via links within sidebar
-                sidebarScrollbox.scrollTop = sidebarScrollTop;
-            } else {
-                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
-                var activeSection = document.querySelector('#mdbook-sidebar .active');
-                if (activeSection) {
-                    activeSection.scrollIntoView({ block: 'center' });
-                }
-            }
+        <!-- Mobile backdrop to close sidebar on outside tap -->
+        <label for="mdbook-sidebar-toggle-anchor" class="sidebar-backdrop" aria-hidden="true"></label>
 
-            // Fold toggle handler (mdbook 0.5 puts this in a Web Component we don't use)
-            document.querySelector('#mdbook-sidebar').addEventListener('click', function(ev) {
-                var toggle = ev.target.closest('.chapter-fold-toggle');
-                if (toggle) {
+        <!-- Normalize sidebar links, mark active chapter, expand ancestors, and restore scroll -->
+        <script>
+            (function() {
+                var sidebarElement = document.getElementById('mdbook-sidebar');
+                var sidebarToggleElement = document.getElementById('mdbook-sidebar-toggle');
+                var sidebarCheckbox = document.getElementById('mdbook-sidebar-toggle-anchor');
+                var sidebarScrollbox = sidebarElement ? sidebarElement.querySelector('.sidebar-scrollbox') : null;
+                if (!sidebarElement || !sidebarScrollbox) return;
+
+                if (sidebarToggleElement) {
+                    sidebarToggleElement.setAttribute('aria-expanded', sidebar === 'visible');
+                    sidebarToggleElement.addEventListener('keydown', function(ev) {
+                        if (ev.key === 'Enter' || ev.key === ' ') {
+                            ev.preventDefault();
+                            sidebarToggleElement.click();
+                        }
+                    });
+                }
+                sidebarElement.setAttribute('aria-hidden', sidebar !== 'visible');
+
+                // Keep sidebar accessibility attributes synced when crossing the 1080px desktop breakpoint
+                window.matchMedia('(min-width: 1080px)').addEventListener('change', function(ev) {
+                    if (!sidebarCheckbox) return;
+                    sidebarCheckbox.checked = ev.matches;
+                    sidebarElement.style.display = ev.matches ? '' : 'none';
+                    sidebarCheckbox.dispatchEvent(new Event('change'));
+                });
+
+                // Close mobile drawer on Escape
+                document.addEventListener('keydown', function(ev) {
+                    if (ev.key === 'Escape' && sidebarCheckbox && sidebarCheckbox.checked && window.innerWidth < 1080) {
+                        sidebarCheckbox.checked = false;
+                        sidebarCheckbox.dispatchEvent(new Event('change'));
+                        if (sidebarToggleElement) sidebarToggleElement.focus();
+                    }
+                });
+
+                var pathToRoot = "{{ path_to_root }}" || "";
+                function normalizePath(p) {
+                    return p.replace(/\/index\.html$/, '/');
+                }
+                var currentPath = normalizePath(window.location.pathname);
+                var chapterLinks = Array.from(sidebarElement.querySelectorAll('.chapter a[href]'));
+                var activeMatched = false;
+
+                function markActive(link) {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                    var parentItem = link.closest('li.chapter-item');
+                    while (parentItem) {
+                        parentItem.classList.add('expanded');
+                        var toggle = parentItem.querySelector(':scope > .chapter-link-wrapper > .chapter-fold-toggle');
+                        if (toggle) toggle.setAttribute('aria-expanded', 'true');
+                        var parentSection = parentItem.parentElement;
+                        parentItem = parentSection ? parentSection.closest('li.chapter-item') : null;
+                    }
+                }
+
+                // Rewrite relative links using path_to_root and mark the active chapter
+                chapterLinks.forEach(function(link) {
+                    var href = link.getAttribute('href');
+                    if (!href || href.charAt(0) === '#' || /^(?:[a-z+]+:)?\/\//.test(href)) {
+                        return;
+                    }
+                    if (!href.startsWith('/') && !href.startsWith('../')) {
+                        if (href.startsWith('./')) {
+                            href = href.slice(2);
+                        }
+                        link.setAttribute('href', pathToRoot + href);
+                    }
+                    try {
+                        var resolved = normalizePath(new URL(link.getAttribute('href'), document.baseURI).pathname);
+                        if (resolved === currentPath) {
+                            markActive(link);
+                            activeMatched = true;
+                        }
+                    } catch (e) { }
+                });
+
+                // Root index (/ or /index.html or /subpath/) aliases the first chapter (boards.html)
+                if (!activeMatched && pathToRoot === '' && currentPath.endsWith('/') && chapterLinks.length > 0) {
+                    markActive(chapterLinks[0]);
+                }
+
+                // Upgrade fold toggles into accessible chevron controls
+                var chevronSvg = '<svg class="fold-chevron" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" /></svg>';
+                Array.from(sidebarElement.querySelectorAll('.chapter-fold-toggle')).forEach(function(toggle) {
+                    var li = toggle.closest('li.chapter-item');
+                    var isExpanded = li ? li.classList.contains('expanded') : false;
+                    toggle.setAttribute('role', 'button');
+                    toggle.setAttribute('tabindex', sidebar === 'visible' ? '0' : '-1');
+                    toggle.setAttribute('aria-label', 'Toggle section');
+                    toggle.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+                    toggle.innerHTML = chevronSvg;
+                });
+
+                Array.from(sidebarElement.querySelectorAll('a')).forEach(function(link) {
+                    link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                });
+
+                // Preserve or center sidebar scroll position
+                sidebarScrollbox.addEventListener('click', function(e) {
+                    if (e.target.closest('a[href]')) {
+                        sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                    }
+                }, { passive: true });
+                var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+                sessionStorage.removeItem('sidebar-scroll');
+                if (sidebarScrollTop) {
+                    sidebarScrollbox.scrollTop = sidebarScrollTop;
+                } else {
+                    var activeSection = sidebarElement.querySelector('.chapter .active');
+                    if (activeSection) {
+                        activeSection.scrollIntoView({ block: 'center' });
+                    }
+                }
+
+                // Fold toggle handler (click + keyboard)
+                function toggleFold(toggle, ev) {
                     ev.preventDefault();
                     ev.stopPropagation();
                     var li = toggle.closest('li.chapter-item');
                     if (li) {
-                        li.classList.toggle('expanded');
+                        var nowExpanded = li.classList.toggle('expanded');
+                        toggle.setAttribute('aria-expanded', nowExpanded ? 'true' : 'false');
                     }
                 }
-            });
+                sidebarElement.addEventListener('click', function(ev) {
+                    var toggle = ev.target.closest('.chapter-fold-toggle');
+                    if (toggle) toggleFold(toggle, ev);
+                });
+                sidebarElement.addEventListener('keydown', function(ev) {
+                    if (ev.key === 'Enter' || ev.key === ' ') {
+                        var toggle = ev.target.closest('.chapter-fold-toggle');
+                        if (toggle) toggleFold(toggle, ev);
+                    }
+                });
+            })();
         </script>
 
         <div id="page-wrapper" class="page-wrapper">
             <div class="page">
                 {{> header}}
-                <div id="menu-bar-hover-placeholder"></div>
-                <div id="mdbook-menu-bar" class="menu-bar sticky">
-                    <div class="left-buttons">
-                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
-                            <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
-                        </label>
-                        <button style="display: none;" id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
-                            <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
-                        </button>
-                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
-                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
-                        </ul>
-                        {{#if search_enabled}}
-                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="mdbook-searchbar">
-                            <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
-                        </button>
-                        {{/if}}
-                    </div>
-
-                    <header class="menu-title">
-                        <a href="https://www.circuitdojo.com">
-                            <img src="https://www.circuitdojo.com/static/bulb.svg" alt="Circuit Dojo" style="height: 28px;">
-                        </a>
-                    </header>
-
-                    <div class="right-buttons">
-                        {{#if git_repository_url}}
-                        <a href="{{git_repository_url}}" title="Git repository" aria-label="Git repository">
-                            <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.8-14.9-112.8-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
-                        </a>
-                        {{/if}}
-                        {{#if git_repository_edit_url}}
-                        <a href="{{git_repository_edit_url}}" title="Suggest an edit" aria-label="Suggest an edit">
-                            <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M362.7 19.3L314.3 67.7 444.3 197.7l48.4-48.4c25-25 25-65.5 0-90.5L453.3 19.3c-25-25-65.5-25-90.5 0zm-71 71L58.6 323.5c-10.4 10.4-18 23.3-22.2 37.4L1 481.2C-1.5 489.7 .8 498.8 7 505s15.3 8.5 23.7 6.1l120.3-35.4c14.1-4.2 27-11.8 37.4-22.2L421.7 220.3 291.7 90.3z"/></svg></span>
-                        </a>
-                        {{/if}}
-                    </div>
-                </div>
 
                 {{#if search_enabled}}
                 <div id="mdbook-search-wrapper" class="hidden">
                     <form id="mdbook-searchbar-outer" class="searchbar-outer">
-                        <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="mdbook-searchresults-header">
+                        <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search documentation…" aria-controls="mdbook-searchresults-outer" aria-describedby="mdbook-searchresults-header">
                     </form>
                     <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
                         <div id="mdbook-searchresults-header" class="searchresults-header"></div>
@@ -191,55 +328,108 @@
                 </div>
                 {{/if}}
 
-                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <div id="mdbook-content" class="content">
+                    <div class="content-layout">
+                        <div class="content-column">
+                            <main>
+                                {{{ content }}}
+                            </main>
+
+                            <nav class="chapter-nav" aria-label="Page navigation">
+                                {{#if previous}}
+                                <a rel="prev" href="{{ path_to_root }}{{previous.link}}" class="nav-chapters previous chapter-nav-card" title="Previous: {{previous.title}}" aria-label="Previous chapter: {{previous.title}}" aria-keyshortcuts="Left">
+                                    <span class="chapter-nav-dir">&larr; Previous</span>
+                                    <span class="chapter-nav-title">{{previous.title}}</span>
+                                </a>
+                                {{else}}
+                                <div class="chapter-nav-spacer" aria-hidden="true"></div>
+                                {{/if}}
+
+                                {{#if next}}
+                                <a rel="next prefetch" href="{{ path_to_root }}{{next.link}}" class="nav-chapters next chapter-nav-card chapter-nav-card--next" title="Next: {{next.title}}" aria-label="Next chapter: {{next.title}}" aria-keyshortcuts="Right">
+                                    <span class="chapter-nav-dir">Next &rarr;</span>
+                                    <span class="chapter-nav-title">{{next.title}}</span>
+                                </a>
+                                {{/if}}
+                            </nav>
+                        </div>
+
+                        <aside class="sidetoc" aria-label="On this page">
+                            <nav class="pagetoc">
+                                <p class="toc-title">On this page</p>
+                            </nav>
+                        </aside>
+                    </div>
+                </div>
+
+                <!-- Unified Circuit Dojo Footer (matching circuitdojo.com) -->
+                <footer class="site-footer">
+                    <div class="site-footer-inner">
+                        <div class="site-footer-grid">
+                            <div class="site-footer-intro">
+                                <a href="https://www.circuitdojo.com" class="site-footer-brand">
+                                    <img src="{{ path_to_root }}brand/bulb.svg" alt="Circuit Dojo Logo" width="28" height="28">
+                                    <span>Circuit Dojo</span>
+                                </a>
+                                <p class="site-footer-blurb">
+                                    Cellular IoT Feather development boards, accessories, and Zephyr RTOS tooling designed in Connecticut.
+                                </p>
+                                <p class="site-footer-contact">
+                                    Order questions?
+                                    <a href="mailto:orders@circuitdojo.com">orders@circuitdojo.com</a>
+                                </p>
+                            </div>
+                            <div class="site-footer-columns">
+                                <div>
+                                    <h2 class="site-footer-heading">Resources</h2>
+                                    <ul class="site-footer-list">
+                                        <li><a href="https://www.circuitdojo.com/#products">Products</a></li>
+                                        <li><a href="https://www.circuitdojo.com/posts">Blog</a></li>
+                                        <li><a href="{{ path_to_root }}index.html">Documentation</a></li>
+                                        <li><a href="https://community.circuitdojo.com/">Community</a></li>
+                                        <li><a href="https://www.lioniot.dev/">Lion IoT</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h2 class="site-footer-heading">Follow</h2>
+                                    <ul class="site-footer-list">
+                                        <li><a href="https://github.com/circuitdojo">GitHub</a></li>
+                                        <li><a href="https://www.youtube.com/c/circuitdojo">YouTube</a></li>
+                                        <li><a href="https://www.circuitdojo.com/rss.xml">RSS Feed</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h2 class="site-footer-heading">Legal</h2>
+                                    <ul class="site-footer-list">
+                                        <li><a href="https://www.circuitdojo.com/privacy">Privacy Policy</a></li>
+                                        <li><a href="https://www.circuitdojo.com/terms">Terms &amp; Conditions</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="site-footer-bottom">
+                            <span class="site-footer-copy">&copy; <span id="cd-copyright-year">2026</span> <a href="https://www.circuitdojo.com">Circuit Dojo LLC</a>. All rights reserved.</span>
+                            <div class="site-footer-social">
+                                <a href="https://www.github.com/circuitdojo" aria-label="GitHub account">
+                                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M10 .333A9.911 9.911 0 0 0 6.866 19.65c.5.092.678-.215.678-.477 0-.237-.01-1.017-.014-1.845-2.757.6-3.338-1.169-3.338-1.169a2.627 2.627 0 0 0-1.1-1.451c-.9-.615.07-.6.07-.6a2.084 2.084 0 0 1 1.518 1.021 2.11 2.11 0 0 0 2.884.823c.044-.503.268-.973.63-1.325-2.2-.25-4.516-1.1-4.516-4.9A3.832 3.832 0 0 1 4.7 7.068a3.56 3.56 0 0 1 .095-2.623s.832-.266 2.726 1.016a9.409 9.409 0 0 1 4.962 0c1.89-1.282 2.717-1.016 2.717-1.016.366.83.402 1.768.1 2.623a3.827 3.827 0 0 1 1.02 2.659c0 3.807-2.319 4.644-4.525 4.889a2.366 2.366 0 0 1 .673 1.834c0 1.326-.012 2.394-.012 2.72 0 .263.18.572.681.475A9.911 9.911 0 0 0 10 .333Z" clip-rule="evenodd" />
+                                    </svg>
+                                </a>
+                                <a href="https://www.youtube.com/c/circuitdojo" aria-label="YouTube">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M19.812 5.418c.861.23 1.538.907 1.768 1.768C21.998 8.746 22 12 22 12s0 3.255-.418 4.814a2.504 2.504 0 0 1-1.768 1.768c-1.56.419-7.814.419-7.814.419s-6.255 0-7.814-.419a2.505 2.505 0 0 1-1.768-1.768C2 15.255 2 12 2 12s0-3.255.417-4.814a2.507 2.507 0 0 1 1.768-1.768C5.744 5 11.998 5 11.998 5s6.255 0 7.814.418ZM15.194 12 10 15V9l5.194 3Z" clip-rule="evenodd" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
                 <script>
                     (function() {
-                        var sidebarToggleElement = document.getElementById('mdbook-sidebar-toggle');
-                        if (sidebarToggleElement) {
-                            sidebarToggleElement.setAttribute('aria-expanded', sidebar === 'visible');
-                        }
-
-                        var sidebarElement = document.getElementById('mdbook-sidebar');
-                        if (!sidebarElement) {
-                            return;
-                        }
-
-                        sidebarElement.setAttribute('aria-hidden', sidebar !== 'visible');
-
-                        var pathToRoot = "{{ path_to_root }}" || "";
-                        Array.from(sidebarElement.querySelectorAll('a[href]')).forEach(function(link) {
-                            var href = link.getAttribute('href');
-                            if (!href || href.charAt(0) === '#' || /^(?:[a-z+]+:)?\/\//.test(href)) {
-                                return;
-                            }
-                            if (href.startsWith('/')) {
-                                return;
-                            }
-                            if (href.startsWith('../')) {
-                                return;
-                            }
-                            if (href.startsWith('./')) {
-                                href = href.slice(2);
-                            }
-                            link.setAttribute('href', pathToRoot + href);
-                        });
-
-                        Array.from(sidebarElement.querySelectorAll('a')).forEach(function(link) {
-                            link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
-                        });
+                        var el = document.getElementById('cd-copyright-year');
+                        if (el) el.textContent = new Date().getFullYear();
                     })();
                 </script>
-
-                <div id="mdbook-content" class="content">
-                    <main>
-                      <div class="sidetoc">
-                          <nav class="pagetoc">
-                            <p class="toc-title">On this page</p>
-                          </nav>
-                      </div>
-                      {{{ content }}}
-                    </main>
-                </div>
             </div>
         </div>
 
@@ -314,7 +504,18 @@
         </script>
         {{/if}}
         {{/if}}
-
+        <!-- Keyboard shortcuts help modal (wired by book.js on '?') -->
+        <div id="mdbook-help-container" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+            <div id="mdbook-help-popup">
+                <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+                <p class="mdbook-help-text">Press <kbd>&larr;</kbd> or <kbd>&rarr;</kbd> to navigate between chapters</p>
+                {{#if search_enabled}}
+                <p class="mdbook-help-text">Press <kbd>S</kbd> or <kbd>/</kbd> to search the documentation</p>
+                {{/if}}
+                <p class="mdbook-help-text">Press <kbd>?</kbd> to show this help</p>
+                <p class="mdbook-help-text">Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
     </div>
     </body>
 </html>
